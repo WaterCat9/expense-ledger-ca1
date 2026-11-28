@@ -220,10 +220,11 @@ reporting for readable cents, exit codes and test fixtures.
 
 ### 7.4 Packaged release
 
-The fat JAR is 16,156,554 bytes and includes the SQLite runtime dependency.
+The fat JAR is 16,156,554 bytes and includes the SQLite runtime dependency. A
+second forced Shadow rebuild produced the same SHA-256 value.
 
 ```text
-SHA-256: ABC71B0F6E0EDE988B367D6E567A25BE364FC4C25AAAEEEF514740265AE541F1
+SHA-256: C7D57105CBBC9222AB739AD53B178060C9DB8717E6839BC9FDB5AD42205FC546
 ```
 
 The application produces the following verified result:
@@ -299,6 +300,6 @@ The verified artifacts are:
 | Tests | `build/reports/tests/test/index.html` |
 | Coverage | `build/reports/jacoco/test/html/index.html` |
 | Static analysis | `build/reports/detekt/detekt.html` |
-| Executable JAR | `build/libs/expense-ledger-1.0.0-all.jar` |
+| Executable JAR | `build/libs/expense-ledger-1.0.1-all.jar` |
 | Report source | `REPORT.md` |
 | Report PDF | `output/pdf/CA1_Report.pdf` |

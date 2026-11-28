@@ -34,6 +34,7 @@ remain visible in history.
 | `feature/02-add-and-list` | CLI parser, add/list/delete commands and validation | Parser, service and integration tests |
 | `feature/03-monthly-analytics` | Monthly totals and category ranking | Analytics tests, end-to-end report test |
 | `feature/04-quality-docs-release` | Quality gate, CI, documentation and release | Full build, reports, tag |
+| `fix/reproducible-release-1.0.1` | Deterministic archives and corrected release evidence | Repeated JAR hash check, v1.0.1 release |
 
 ## Pull request checklist
 
