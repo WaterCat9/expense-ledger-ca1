@@ -18,6 +18,10 @@ repositories {
     mavenCentral()
 }
 
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 dependencies {
     implementation("org.xerial:sqlite-jdbc:3.47.2.0")
     implementation("org.slf4j:slf4j-nop:2.0.16")
@@ -29,6 +33,9 @@ dependencies {
 
 kotlin {
     jvmToolchain(21)
+    compilerOptions {
+        allWarningsAsErrors.set(true)
+    }
 }
 
 application {
