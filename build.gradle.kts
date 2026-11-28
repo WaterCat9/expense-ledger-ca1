@@ -35,9 +35,29 @@ application {
     mainClass.set("com.expenseledger.MainKt")
 }
 
+val hasNonAsciiProjectPath = projectDir.absolutePath.any { it.code > 127 }
+val portableTestRoot = File(System.getProperty("java.io.tmpdir"), "expense-ledger-test-classes")
+val portableMainClasses = tasks.register<Jar>("portableMainClasses") {
+    from(sourceSets.main.get().output)
+    archiveFileName.set("main.jar")
+    destinationDirectory.set(File(portableTestRoot, "main"))
+}
+val portableTestClasses = tasks.register<Jar>("portableTestClasses") {
+    from(sourceSets.test.get().output)
+    archiveFileName.set("test.jar")
+    destinationDirectory.set(File(portableTestRoot, "test"))
+}
+
 tasks.test {
     useJUnitPlatform()
     finalizedBy(tasks.jacocoTestReport)
+    if (hasNonAsciiProjectPath) {
+        dependsOn(portableMainClasses, portableTestClasses)
+        classpath = files(
+            portableMainClasses.flatMap { it.archiveFile },
+            portableTestClasses.flatMap { it.archiveFile },
+        ) + configurations.testRuntimeClasspath.get()
+    }
     testLogging {
         events("passed", "skipped", "failed")
         exceptionFormat = TestExceptionFormat.FULL
