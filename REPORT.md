@@ -179,7 +179,15 @@ test commands, analysis results and design impact.
 
 ## 7. Results
 
-### 7.1 Automated tests
+### 7.1 Clean-clone verification
+
+After the four feature merges, the repository was cloned into a new directory
+and built with `.\gradlew.bat clean build --no-daemon --rerun-tasks`. All tasks
+ran from source rather than the build cache, and the build completed
+successfully. The same verifier task passes in the current Chinese path using
+the documented Windows classpath workaround.
+
+### 7.2 Automated tests
 
 The final quality run produced:
 
@@ -195,7 +203,7 @@ Tests cover the monetary value object, category parsing, SQLite repository,
 service validation, analytics, command parser and complete CLI workflow across
 separate application invocations.
 
-### 7.2 Coverage and static analysis
+### 7.3 Coverage and static analysis
 
 | JaCoCo counter | Coverage |
 |---|---:|
@@ -210,7 +218,7 @@ used. The only configuration changes are a 120-character line limit, adjusted
 long-parameter thresholds for explicit data classes and disabled magic-number
 reporting for readable cents, exit codes and test fixtures.
 
-### 7.3 Packaged release
+### 7.4 Packaged release
 
 The fat JAR is 16,156,554 bytes and includes the SQLite runtime dependency.
 
@@ -275,3 +283,22 @@ documentation: schema, prepared statements and `PRAGMA user_version`. JUnit 5
 user guide: test lifecycle and assertions. JaCoCo documentation: coverage
 counters and verification rules. Detekt documentation: Gradle integration and
 rule configuration.
+
+## Appendix A. Verification Commands
+
+```powershell
+.\gradlew.bat clean build
+.\scripts\demo.ps1
+python .\scripts\render_report.py
+```
+
+The verified artifacts are:
+
+| Artifact | Location |
+|---|---|
+| Tests | `build/reports/tests/test/index.html` |
+| Coverage | `build/reports/jacoco/test/html/index.html` |
+| Static analysis | `build/reports/detekt/detekt.html` |
+| Executable JAR | `build/libs/expense-ledger-1.0.0-all.jar` |
+| Report source | `REPORT.md` |
+| Report PDF | `output/pdf/CA1_Report.pdf` |
