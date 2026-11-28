@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $databasePath = Join-Path $projectRoot "demo-expenses.db"
-$jarPath = Join-Path $projectRoot "build\libs\expense-ledger-1.0.0-all.jar"
+$jarPath = Join-Path $projectRoot "build\libs\expense-ledger-1.0.1-all.jar"
 
 if (Test-Path -LiteralPath $databasePath) {
     Remove-Item -LiteralPath $databasePath -Force

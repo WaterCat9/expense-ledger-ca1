@@ -44,11 +44,11 @@ Open:
 ## 3:30-6:00: Live application workflow
 
 ```powershell
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar add --amount 28.50 --category Food --date 2026-11-19 --note "Lunch"
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar add --amount 4.00 --category Transport --date 2026-11-19 --note "Metro"
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar add --amount 45.00 --category Food --date 2026-11-20 --note "Groceries"
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar list --month 2026-11
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar report --month 2026-11
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount 28.50 --category Food --date 2026-11-19 --note "Lunch"
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount 4.00 --category Transport --date 2026-11-19 --note "Metro"
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount 45.00 --category Food --date 2026-11-20 --note "Groceries"
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar list --month 2026-11
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar report --month 2026-11
 ```
 
 Explain:
@@ -60,10 +60,10 @@ Explain:
 ## 6:00-7:30: Validation and failure behavior
 
 ```powershell
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar add --amount -3 --category Food --date 2026-11-19
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar add --amount 3.001 --category Food --date 2026-11-19
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar add --amount 3 --category Unknown --date 2026-11-19
-java -jar .\build\libs\expense-ledger-1.0.0-all.jar delete --id 999
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount -3 --category Food --date 2026-11-19
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount 3.001 --category Food --date 2026-11-19
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount 3 --category Unknown --date 2026-11-19
+java -jar .\build\libs\expense-ledger-1.0.1-all.jar delete --id 999
 ```
 
 Show that errors are deliberate, concise and use stable exit codes rather than
