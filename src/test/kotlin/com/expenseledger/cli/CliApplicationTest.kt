@@ -41,12 +41,15 @@ class CliApplicationTest {
             ),
         )
         val list = invoke(listOf("list", "--month", "2026-11"))
+        val report = invoke(listOf("report", "--month", "2026-11"))
         val delete = invoke(listOf("delete", "--id", "1"))
         val emptyList = invoke(listOf("list"))
 
         assertEquals(0, add.exitCode)
         assertTrue(add.output.contains("Added expense #1"))
         assertTrue(list.output.contains("Lunch"))
+        assertTrue(report.output.contains("2026-11 total: CNY 12.50 (1 entry)"))
+        assertTrue(report.output.contains("Food"))
         assertTrue(delete.output.contains("Deleted expense #1"))
         assertTrue(emptyList.output.contains("No expenses found."))
     }

@@ -13,6 +13,7 @@ import java.time.ZoneOffset
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class ExpenseServiceTest {
     private val clock = Clock.fixed(Instant.parse("2026-11-20T08:00:00Z"), ZoneOffset.UTC)
@@ -56,6 +57,15 @@ class ExpenseServiceTest {
 
         assertEquals(YearMonth.of(2026, 10), repository.requestedMonth)
         assertEquals(Category.TRANSPORT, repository.requestedCategory)
+    }
+
+    @Test
+    fun `passes parsed month to report`() {
+        val repository = InMemoryExpenseRepository()
+        val service = ExpenseService(repository, clock)
+
+        assertTrue(service.report("2026-11").isEmpty())
+        assertEquals(YearMonth.of(2026, 11), repository.requestedMonth)
     }
 
     @Test

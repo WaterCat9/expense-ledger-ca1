@@ -57,6 +57,15 @@ class CliParserTest {
     }
 
     @Test
+    fun `parses optional report month`() {
+        assertEquals(CliCommand.Report(null), CliParser.parse(listOf("report")))
+        assertEquals(
+            CliCommand.Report("2026-11"),
+            CliParser.parse(listOf("report", "--month", "2026-11")),
+        )
+    }
+
+    @Test
     fun `rejects unknown commands and options`() {
         assertFailsWith<CliParseException> { CliParser.parse(listOf("remove")) }
         assertFailsWith<CliParseException> {

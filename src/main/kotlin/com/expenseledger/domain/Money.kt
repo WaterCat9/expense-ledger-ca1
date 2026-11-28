@@ -6,7 +6,7 @@ import java.math.RoundingMode
 @JvmInline
 value class Money private constructor(val cents: Long) : Comparable<Money> {
     init {
-        require(cents > 0) { "Money must be positive" }
+        require(cents >= 0) { "Money cannot be negative" }
     }
 
     operator fun plus(other: Money): Money = Money(Math.addExact(cents, other.cents))
@@ -33,8 +33,8 @@ value class Money private constructor(val cents: Long) : Comparable<Money> {
         }
 
         fun fromCents(cents: Long): Money {
-            if (cents <= 0) {
-                throw InputException("Amount must be greater than zero")
+            if (cents < 0) {
+                throw InputException("Amount cannot be negative")
             }
             return Money(cents)
         }

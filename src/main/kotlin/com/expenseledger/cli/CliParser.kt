@@ -2,24 +2,25 @@ package com.expenseledger.cli
 
 object CliParser {
     fun parse(arguments: List<String>): CliCommand {
-        if (arguments.isEmpty() || arguments == listOf("--help")) {
-            return CliCommand.Help
-        }
-
-        val commandName = arguments.first().lowercase()
-        if (commandName == "help") {
-            requireNoOptions(arguments, commandName)
-            return CliCommand.Help
-        }
-
-        val options = parseOptions(arguments.drop(1))
-        return when (commandName) {
-            "add" -> parseAdd(options)
-            "list" -> parseList(options)
-            "delete" -> parseDelete(options)
-            else -> throw CliParseException(
-                "Unknown command '$commandName'. Run with --help to see available commands.",
-            )
+        val commandName = arguments.firstOrNull()?.lowercase()
+        return when {
+            commandName == null || arguments == listOf("--help") -> CliCommand.Help
+            commandName == "help" -> {
+                requireNoOptions(arguments, commandName)
+                CliCommand.Help
+            }
+            else -> {
+                val options = OptionParser.parse(arguments.drop(1))
+                when (commandName) {
+                    "add" -> parseAdd(options)
+                    "list" -> parseList(options)
+                    "report" -> parseReport(options)
+                    "delete" -> parseDelete(options)
+                    else -> throw CliParseException(
+                        "Unknown command '$commandName'. Run with --help to see available commands.",
+                    )
+                }
+            }
         }
     }
 
@@ -46,26 +47,9 @@ object CliParser {
         return CliCommand.Delete(id = required(options, "id"))
     }
 
-    private fun parseOptions(arguments: List<String>): Map<String, String> {
-        val options = linkedMapOf<String, String>()
-        var index = 0
-        while (index < arguments.size) {
-            val argument = arguments[index]
-            if (!argument.startsWith("--") || argument.length == 2) {
-                throw CliParseException("Expected an option such as --amount, but found '$argument'")
-            }
-
-            val name = argument.removePrefix("--")
-            if (index + 1 >= arguments.size) {
-                throw CliParseException("Option --$name requires a value")
-            }
-            val value = arguments[index + 1]
-            if (options.putIfAbsent(name, value) != null) {
-                throw CliParseException("Option --$name was supplied more than once")
-            }
-            index += 2
-        }
-        return options
+    private fun parseReport(options: Map<String, String>): CliCommand.Report {
+        rejectUnknown(options, setOf("month"))
+        return CliCommand.Report(month = options["month"]?.nonBlank("month"))
     }
 
     private fun rejectUnknown(options: Map<String, String>, allowed: Set<String>) {
@@ -90,5 +74,36 @@ object CliParser {
         if (arguments.size > 1) {
             throw CliParseException("Command '$commandName' does not accept options")
         }
+    }
+}
+
+private object OptionParser {
+    fun parse(arguments: List<String>): Map<String, String> {
+        val options = linkedMapOf<String, String>()
+        var index = 0
+        while (index < arguments.size) {
+            val argument = arguments[index]
+            val name = optionName(argument)
+            val value = optionValue(arguments, index, name)
+            if (options.putIfAbsent(name, value) != null) {
+                throw CliParseException("Option --$name was supplied more than once")
+            }
+            index += 2
+        }
+        return options
+    }
+
+    private fun optionName(argument: String): String {
+        if (!argument.startsWith("--") || argument.length == 2) {
+            throw CliParseException("Expected an option such as --amount, but found '$argument'")
+        }
+        return argument.removePrefix("--")
+    }
+
+    private fun optionValue(arguments: List<String>, index: Int, name: String): String {
+        if (index + 1 >= arguments.size) {
+            throw CliParseException("Option --$name requires a value")
+        }
+        return arguments[index + 1]
     }
 }

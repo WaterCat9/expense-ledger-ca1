@@ -16,24 +16,20 @@ class CliApplication(
     private val error: PrintWriter = PrintWriter(System.err, true),
     private val clock: Clock = Clock.systemDefaultZone(),
 ) {
-    fun run(arguments: List<String>): Int {
-        val command = try {
-            CliParser.parse(arguments)
-        } catch (exception: CliParseException) {
-            return fail(exception.message.orEmpty(), EXIT_USAGE)
-        }
-
-        if (command == CliCommand.Help) {
-            ConsoleRenderer(output).renderHelp()
-            return EXIT_SUCCESS
-        }
-
-        return try {
-            AppDatabase.open(databasePath).use { database ->
-                val service = ExpenseService(JdbcExpenseRepository(database), clock)
-                execute(command, service, ConsoleRenderer(output))
+    fun run(arguments: List<String>): Int =
+        try {
+            val command = CliParser.parse(arguments)
+            if (command == CliCommand.Help) {
+                ConsoleRenderer(output).renderHelp()
+            } else {
+                AppDatabase.open(databasePath).use { database ->
+                    val service = ExpenseService(JdbcExpenseRepository(database), clock)
+                    execute(command, service, ConsoleRenderer(output))
+                }
             }
             EXIT_SUCCESS
+        } catch (exception: CliParseException) {
+            fail(exception.message.orEmpty(), EXIT_USAGE)
         } catch (exception: InputException) {
             fail(exception.message.orEmpty(), EXIT_USAGE)
         } catch (exception: ExpenseNotFoundException) {
@@ -41,7 +37,6 @@ class CliApplication(
         } catch (exception: SQLException) {
             fail("Database error: ${exception.message}", EXIT_DATABASE)
         }
-    }
 
     private fun execute(command: CliCommand, service: ExpenseService, renderer: ConsoleRenderer) {
         when (command) {
@@ -52,6 +47,7 @@ class CliApplication(
             is CliCommand.ListExpenses -> renderer.renderExpenses(
                 service.list(command.month, command.category),
             )
+            is CliCommand.Report -> renderer.renderReports(service.report(command.month))
             is CliCommand.Delete -> renderer.renderDeleted(service.delete(command.id))
         }
     }

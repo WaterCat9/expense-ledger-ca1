@@ -1,5 +1,7 @@
 package com.expenseledger.service
 
+import com.expenseledger.analytics.ExpenseAnalytics
+import com.expenseledger.analytics.MonthlyReport
 import com.expenseledger.domain.Category
 import com.expenseledger.domain.Expense
 import com.expenseledger.domain.InputException
@@ -14,6 +16,7 @@ import java.time.format.DateTimeParseException
 class ExpenseService(
     private val repository: ExpenseRepository,
     private val clock: Clock = Clock.systemDefaultZone(),
+    private val analytics: ExpenseAnalytics = ExpenseAnalytics(),
 ) {
     fun add(amount: String, category: String, date: String, note: String): Expense {
         val occurredOn = parseDate(date)
@@ -41,6 +44,11 @@ class ExpenseService(
         month = month?.let(::parseMonth),
         category = category?.let(Category::parse),
     )
+
+    fun report(month: String?): List<MonthlyReport> {
+        val parsedMonth = month?.let(::parseMonth)
+        return analytics.summarize(repository.list(month = parsedMonth))
+    }
 
     fun delete(id: String): Expense {
         val parsedId = parseId(id)
