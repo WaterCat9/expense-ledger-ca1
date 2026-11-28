@@ -15,6 +15,8 @@ sealed interface CliCommand {
         val category: String?,
     ) : CliCommand
 
+    data class Report(val month: String?) : CliCommand
+
     data class Delete(val id: String) : CliCommand
 }
 

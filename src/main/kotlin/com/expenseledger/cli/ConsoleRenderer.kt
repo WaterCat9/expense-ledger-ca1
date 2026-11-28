@@ -1,5 +1,6 @@
 package com.expenseledger.cli
 
+import com.expenseledger.analytics.MonthlyReport
 import com.expenseledger.domain.Expense
 import java.io.PrintWriter
 
@@ -34,6 +35,26 @@ class ConsoleRenderer(private val output: PrintWriter) {
         output.println("Deleted expense #${expense.id}: ${expense.amount.format()}")
     }
 
+    fun renderReports(reports: List<MonthlyReport>) {
+        if (reports.isEmpty()) {
+            output.println("No expenses found.")
+            return
+        }
+
+        reports.forEachIndexed { index, report ->
+            if (index > 0) {
+                output.println()
+            }
+            output.println(
+                "${report.month} total: ${report.total.format()} " +
+                    "(${report.entryCount} ${if (report.entryCount == 1) "entry" else "entries"})",
+            )
+            report.categories.forEach { category ->
+                output.printf("  %-14s %12s%n", category.category.displayName, category.amount.format())
+            }
+        }
+    }
+
     fun renderHelp() {
         output.print(
             """
@@ -42,7 +63,7 @@ class ConsoleRenderer(private val output: PrintWriter) {
             Usage:
               expense-ledger add --amount AMOUNT --category CATEGORY --date YYYY-MM-DD [--note TEXT]
               expense-ledger list [--month YYYY-MM] [--category CATEGORY]
-              expense-ledger report --month YYYY-MM
+              expense-ledger report [--month YYYY-MM]
               expense-ledger delete --id ID
               expense-ledger --help
 
