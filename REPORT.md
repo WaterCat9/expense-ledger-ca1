@@ -6,7 +6,7 @@
 **Student ID:** 202583930023  
 **Module:** Software Development Tools  
 **Assessment:** CA1 - Individual Major Assignment  
-**Date:** 28 November 2026
+**Date:** 29 November 2026
 
 <!-- pagebreak -->
 
@@ -23,6 +23,15 @@ GitHub Actions workflow and a runnable release JAR. The completed suite contains
 36 passing tests and reaches 93.0% line coverage. The project demonstrates that
 a modest application can still provide reproducible builds, meaningful tests,
 measurable analysis and an auditable development process.
+
+## Submission Information
+
+| Item | Value |
+|---|---|
+| GitHub repository | [WaterCat9/expense-ledger-ca1](https://github.com/WaterCat9/expense-ledger-ca1) |
+| Final Git tag | `v1.0.2` |
+| Release | [v1.0.2 Release](https://github.com/WaterCat9/expense-ledger-ca1/releases/tag/v1.0.2) |
+| CI evidence | [CA1 Quality Gate](https://github.com/WaterCat9/expense-ledger-ca1/actions/workflows/ci.yml) |
 
 ## 1. Introduction
 
@@ -300,6 +309,6 @@ The verified artifacts are:
 | Tests | `build/reports/tests/test/index.html` |
 | Coverage | `build/reports/jacoco/test/html/index.html` |
 | Static analysis | `build/reports/detekt/detekt.html` |
-| Executable JAR | `build/libs/expense-ledger-1.0.1-all.jar` |
+| Executable JAR | `build/libs/expense-ledger-1.0.2-all.jar` |
 | Report source | `REPORT.md` |
-| Report PDF | `output/pdf/CA1_Report.pdf` |
+| Report PDF | `output/pdf/WangBoyi202583930023.pdf` |

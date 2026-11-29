@@ -27,7 +27,7 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "REPORT.md"
-DEFAULT_OUTPUT = ROOT / "output" / "pdf" / "CA1_Report.pdf"
+DEFAULT_OUTPUT = ROOT / "output" / "pdf" / "WangBoyi202583930023.pdf"
 
 NAVY = colors.HexColor("#17324D")
 BLUE = colors.HexColor("#24577D")
@@ -62,6 +62,11 @@ SANS, SANS_BOLD, MONO = register_fonts()
 
 def inline_markup(text: str) -> str:
     escaped = html.escape(text, quote=False)
+    escaped = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)]+)\)",
+        r'<link href="\2" color="#24577D"><u>\1</u></link>',
+        escaped,
+    )
     escaped = re.sub(
         r"\*\*(.+?)\*\*",
         r"<b>\1</b>",
