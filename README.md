@@ -54,7 +54,7 @@ Reports are generated under:
 - `build/reports/jacoco/test/html/index.html`
 - `build/reports/detekt/detekt.html`
 
-The release artifact is `build/libs/expense-ledger-1.0.1-all.jar`.
+The release artifact is `build/libs/expense-ledger-1.0.2-all.jar`.
 
 ## Run
 
@@ -62,23 +62,23 @@ The default database is `data/expenses.db`. Override it with the `EXPENSE_DB`
 environment variable.
 
 ```text
-java -jar build/libs/expense-ledger-1.0.1-all.jar --help
+java -jar build/libs/expense-ledger-1.0.2-all.jar --help
 ```
 
 Example session:
 
 ```text
-java -jar build/libs/expense-ledger-1.0.1-all.jar add --amount 28.50 --category Food --date 2026-11-19 --note "Lunch with project group"
-java -jar build/libs/expense-ledger-1.0.1-all.jar add --amount 4.00 --category Transport --date 2026-11-19 --note "Metro"
-java -jar build/libs/expense-ledger-1.0.1-all.jar list --month 2026-11
-java -jar build/libs/expense-ledger-1.0.1-all.jar report --month 2026-11
-java -jar build/libs/expense-ledger-1.0.1-all.jar delete --id 2
+java -jar build/libs/expense-ledger-1.0.2-all.jar add --amount 28.50 --category Food --date 2026-11-19 --note "Lunch with project group"
+java -jar build/libs/expense-ledger-1.0.2-all.jar add --amount 4.00 --category Transport --date 2026-11-19 --note "Metro"
+java -jar build/libs/expense-ledger-1.0.2-all.jar list --month 2026-11
+java -jar build/libs/expense-ledger-1.0.2-all.jar report --month 2026-11
+java -jar build/libs/expense-ledger-1.0.2-all.jar delete --id 2
 ```
 
 On PowerShell, quote a note that contains spaces:
 
 ```powershell
-java -jar .\build\libs\expense-ledger-1.0.1-all.jar add --amount 28.50 --category Food --date 2026-11-19 --note "Lunch with project group"
+java -jar .\build\libs\expense-ledger-1.0.2-all.jar add --amount 28.50 --category Food --date 2026-11-19 --note "Lunch with project group"
 ```
 
 Categories are `Food`, `Transport`, `Housing`, `Utilities`, `Health`,
